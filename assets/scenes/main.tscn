@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://q0j7s5smh2h6"]
+
+[ext_resource type="Shader" uid="uid://dybgxaepb18cg" path="res://assets/shaders/naive_box_blur.gdshader" id="1_kpi06"]
+[ext_resource type="Texture2D" uid="uid://dgfrygjcvqjc6" path="res://assets/imgs/test_image1.jpg" id="2_dfgan"]
+[ext_resource type="Script" uid="uid://kbu88tpl54t6" path="res://assets/scripts/image_manager.gd" id="3_dfgan"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfrgt"]
+shader = ExtResource("1_kpi06")
+shader_parameter/radius = 3.0
+
+[node name="UI" type="Control" unique_id=253788047]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG_rect" type="ColorRect" parent="." unique_id=288849097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5877506, 0.58775055, 0.5877505, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="BG_rect" unique_id=1604695147]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="image" type="TextureRect" parent="BG_rect/CenterContainer" unique_id=78013046]
+material = SubResource("ShaderMaterial_sfrgt")
+layout_mode = 2
+texture = ExtResource("2_dfgan")
+script = ExtResource("3_dfgan")
+
+[node name="control_panel" type="PanelContainer" parent="." unique_id=1718033822]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="control_panel" unique_id=1579411253]
+layout_mode = 2
+
+[node name="radius_slider" type="VSlider" parent="control_panel/HBoxContainer" unique_id=821206301]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+max_value = 25.0
+
+[node name="radius_slider_label" type="Label" parent="control_panel/HBoxContainer" unique_id=300072504]
+layout_mode = 2
+text = "Box Blur Radius"
+
+[connection signal="value_changed" from="control_panel/HBoxContainer/radius_slider" to="BG_rect/CenterContainer/image" method="_on_radius_slider_value_changed"]
